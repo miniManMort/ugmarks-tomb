@@ -66,6 +66,7 @@ The entrance to the tomb itself is protected by a wild man, a large hariy creatu
 | Spider | Average | 1-3 | 10 | All |
 | Giant Rat | Average | 1-4 | 15 | All |
 | Bat | Average | 1-2 | 5 | All |
+| Wild Man | Averag | 1-10 | 40 | 1 |
 
 ## Weapons
 
