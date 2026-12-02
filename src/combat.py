@@ -11,7 +11,7 @@ MONSTERS = {
     "Spider": {"hp": 10, "damage": (1, 3), "speed": 55},
     "Giant Rat": {"hp": 15, "damage": (1, 4), "speed": 75},
     "Bat": {"hp": 5, "damage": (1, 2), "speed": 90},
-    "Wild Man": {"hp": 60, "damage": (5, 10), "speed": 65},
+    "Wild Man": {"hp": 40, "damage": (1, 10), "speed": 65},
 }
 
 ARMOUR = {

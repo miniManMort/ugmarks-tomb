@@ -170,3 +170,4 @@ Keep random damage testable with an injected random generator or RNG seed. Rende
 - Added deterministic unittest coverage for core combat, inventory, monster, and level rules.
 - Added `requirements.txt` with Pygame 2.6.1.
 - Fixed the ground collision issue by clamping the hero and grounded monsters to the Level 1 ground surface after vertical movement.
+- Added README-compatible pixel-art assets under `src/assets` with separate folders for backgrounds, monsters, hero, equipment, items, projectiles, terrain, and tomb objects.

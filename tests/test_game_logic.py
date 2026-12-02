@@ -6,6 +6,7 @@ from src.combat import WEAPONS, MONSTERS, ARMOUR, roll_damage, apply_armour
 from src.entities import Hero, Monster
 from src.level import Level1
 from src.game import Game
+from src.assets import Assets
 
 
 class WeaponTests(unittest.TestCase):
@@ -98,6 +99,25 @@ class InventoryTests(unittest.TestCase):
 
 
 class LevelTests(unittest.TestCase):
+    def test_required_pixel_art_assets_exist(self):
+        pygame.init()
+        assets = Assets()
+        required = (
+            ("background", "sky"),
+            ("background", "ground"),
+            ("our_hero", "hero"),
+            ("giant_rat", "giant_rat"),
+            ("spider", "spider"),
+            ("bat", "bat"),
+            ("wild_man", "wild_man"),
+            ("equipment", "sword"),
+            ("equipment", "small_shield"),
+        )
+        for category, name in required:
+            image = assets.get(category, name)
+            self.assertGreater(image.get_width(), 0)
+            self.assertGreater(image.get_height(), 0)
+
     def test_hero_is_clamped_at_ground_level(self):
         pygame.init()
         game = Game()

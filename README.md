@@ -46,6 +46,9 @@ Most of the screen is taken up with the game play area.
 
 Our hero will stay close to the centre of the screen, and the level will scroll as they move along it.
 
+### Graphics
+
+The game uses pixelart. All sprites, backgrounds and other objects are stored in src/assets folder, with separate folders for each type of object (e.g. our_hero, spider etc).
 
 ## Levels
 

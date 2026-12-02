@@ -10,6 +10,7 @@ from src.combat import WEAPONS, ARMOUR, roll_damage
 from src.entities import Hero, Monster, Pickup, Projectile
 from src.level import Level1
 from src.ui import UI
+from src.assets import Assets
 
 
 class Game:
@@ -19,6 +20,7 @@ class Game:
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 42)
         self.ui = UI(self.font)
+        self.assets = Assets()
         self.reset()
 
     def reset(self):
@@ -264,46 +266,41 @@ class Game:
         pygame.display.flip()
 
     def draw_world(self):
+        sky = self.assets.get("background", "sky")
+        sky = pygame.transform.scale(sky, (SCREEN_WIDTH, 456 - HEADER_HEIGHT))
+        self.screen.blit(sky, (0, HEADER_HEIGHT))
         ground = pygame.Rect(0, 456, self.level.width, 84)
-        pygame.draw.rect(self.screen, GROUND,
-                         (ground.left - self.camera_x, ground.top, ground.width, ground.height))
+        tile_width = 48
+        for x in range(ground.left, ground.right, tile_width):
+            rect = pygame.Rect(x, ground.top, tile_width, ground.height)
+            self.assets.draw(self.screen, "background", "ground", rect, self.camera_x)
         for rect in self.level.hedges:
-            pygame.draw.rect(self.screen, TREE,
-                             (rect.left - self.camera_x, rect.top, rect.width, rect.height))
+            self.assets.draw(self.screen, "hedges", "hedge", rect, self.camera_x)
         for rect in self.level.trees:
-            pygame.draw.rect(self.screen, (90, 66, 38),
-                             (rect.left - self.camera_x, rect.top, rect.width, rect.height))
+            self.assets.draw(self.screen, "trees", "tree", rect, self.camera_x)
         entrance = pygame.Rect(self.level.entrance.left - self.camera_x,
                                self.level.entrance.top,
                                self.level.entrance.width,
                                self.level.entrance.height)
-        pygame.draw.rect(self.screen, GOLD, entrance)
-        pygame.draw.rect(self.screen, BLACK, entrance, 5)
+        entrance_world = pygame.Rect(self.level.entrance.left, self.level.entrance.top,
+                                     self.level.entrance.width, self.level.entrance.height)
+        self.assets.draw(self.screen, "tomb", "entrance", entrance_world, self.camera_x)
         for pickup in self.pickups:
             if not pickup.collected:
-                rect = pygame.Rect(pickup.rect.left - self.camera_x, pickup.rect.top,
-                                   pickup.rect.width, pickup.rect.height)
-                pygame.draw.rect(self.screen, GOLD, rect)
-                label = pickup.name[0]
-                self.screen.blit(pygame.font.Font(None, 22).render(label, True, BLACK),
-                                 (rect.centerx - 5, rect.centery - 8))
+                category = "equipment" if pickup.name in ("Sword", "Small Shield") else "items"
+                name = pickup.name.lower().replace(" ", "_")
+                self.assets.draw(self.screen, category, name, pickup.rect, self.camera_x)
         for projectile in self.projectiles:
             rect = projectile.rect.move(-self.camera_x, 0)
-            pygame.draw.circle(self.screen, WHITE, rect.center, 6)
+            self.assets.draw(self.screen, "projectiles", "stone", rect)
         for monster in self.monsters:
             if not monster.alive:
                 continue
-            color = (120, 70, 40) if monster.name == "Wild Man" else (75, 70, 55)
-            if monster.name == "Spider":
-                color = (35, 35, 35)
-            elif monster.name == "Bat":
-                color = (55, 45, 75)
-            rect = pygame.Rect(monster.rect.left - self.camera_x, monster.rect.top,
-                               monster.rect.width, monster.rect.height)
-            pygame.draw.rect(self.screen, color, rect)
+            category = monster.name.lower().replace(" ", "_")
+            self.assets.draw(self.screen, category, category, monster.rect, self.camera_x)
             if monster.hp < monster.max_hp:
                 pygame.draw.rect(self.screen, RED,
-                                 (rect.left, rect.top - 8, rect.width * monster.hp // monster.max_hp, 4))
+                                 (monster.rect.left - self.camera_x, monster.rect.top - 8,
+                                  monster.rect.width * monster.hp // monster.max_hp, 4))
         h = self.hero
-        pygame.draw.rect(self.screen, (50, 90, 170),
-                         (h.rect.left - self.camera_x, h.rect.top, h.rect.width, h.rect.height))
+        self.assets.draw(self.screen, "our_hero", "hero", h.rect, self.camera_x)
